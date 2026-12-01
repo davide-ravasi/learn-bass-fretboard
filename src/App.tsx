@@ -69,7 +69,7 @@ function App() {
   return (
     <>
       <InstallPrompt />
-      <div className="app">
+      <div className={gameState.isPlaying ? "app" : "app app--menu"}>
         {!gameState.isPlaying ? (
           <>
             {isIOS && (

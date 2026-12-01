@@ -55,6 +55,7 @@ Oggi celle/tasti stanno davanti alle corde (compromesso Show Notes). Non merge d
 - Audio bass più realistico (Tone.js)
 - Vitest su `notes.ts` + reducer
 - Debiti UI: landscape packing, BEM, `touch-action`, safe-area, a11y labels
+- Studio palette colori dell'app (annotato 2026-12-01: la home è ancora un verde chiarissimo di passaggio; non aprire lo studio dentro la slice del menu)
 
 ## File da leggere all’avvio
 

@@ -259,6 +259,7 @@
 - [ ] BEM naming pass across App / Fretboard / ScoreDisplay
 - [ ] `touch-action: manipulation`; safe-area; `prefers-reduced-motion`
 - [ ] Broader `aria-label`s when labels are visible
+- [ ] Studio palette colori dell'app (annotato 2026-12-01: il menu ha solo un fondo verde chiarissimo; lo studio vero è una sessione a parte)
 
 ### Tasks:
 
