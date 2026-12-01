@@ -25,24 +25,66 @@
   align-items: stretch;
 }
 
-.best-score {
-  margin: 0.5rem 0 0;
+.exercise-menu {
+  width: 100%;
+  max-width: 420px;
+  margin: 1.25rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.exercise-menu__record-label,
+.exercise-menu__record-value,
+.exercise-menu__section {
+  margin: 0;
+}
+
+.exercise-menu__record-label {
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #757575;
+}
+
+.exercise-menu__record-value {
+  margin-top: 4px;
+  font-size: 1.75rem;
+  line-height: 1.1;
   font-weight: 700;
 }
 
-.start-button {
-  background-color: #4caf50;
-  color: white;
-  padding: 15px 30px;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 20px 0;
+.exercise-menu__section {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
-.start-button:hover {
-  background-color: #45a049;
+.exercise-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exercise-menu__item {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #213547;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
 }
 
 .install-prompt {

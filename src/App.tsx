@@ -17,8 +17,7 @@ function App() {
     }).toDestination(),
   );
 
-  const { startNewGame, gameState, progress, checkAnswer, generateNewNote } =
-    useGameState();
+  const { gameState, progress, checkAnswer, generateNewNote } = useGameState();
   const [result, setResult] = useState<"correct" | "incorrect" | null>(null);
   const answerLock = useRef(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -63,14 +62,6 @@ function App() {
     setResult(null);
   };
 
-  const handleNewGame = () => {
-    answerLock.current = false;
-    setClickedNote(undefined);
-    setResult(null);
-    startNewGame();
-    generateNewNote();
-  };
-
   const handleToggleNotes = () => {
     setAreHiddenNotes(!areHiddenNotes);
   };
@@ -81,7 +72,6 @@ function App() {
       <div className="app">
         {!gameState.isPlaying ? (
           <>
-            <h1>Bass Guitar Learning App</h1>
             {isIOS && (
               <div className="ios-install-hint">
                 <p>
@@ -90,10 +80,31 @@ function App() {
                 </p>
               </div>
             )}
-            <p className="best-score">Best: {progress.highScore}</p>
-            <button onClick={handleNewGame} className="start-button">
-              Start Practice
-            </button>
+            <section className="exercise-menu" aria-label="Esercizi">
+              <div className="exercise-menu__record">
+                <p className="exercise-menu__record-label">Record</p>
+                <p className="exercise-menu__record-value">
+                  {progress.highScore}
+                </p>
+              </div>
+              <h1 className="exercise-menu__section">Trova la nota</h1>
+              <ul className="exercise-menu__list">
+                {(
+                  [
+                    "Tutto il manico",
+                    "Tasti 0–4",
+                    "Tasti 5–9",
+                    "Tasti 10–12",
+                  ] as const
+                ).map((label) => (
+                  <li key={label}>
+                    <button type="button" className="exercise-menu__item">
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </>
         ) : (
           <div className="app-content">
