@@ -92,6 +92,41 @@
   cursor: pointer;
 }
 
+.practice-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  padding-left: calc(56px + env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+}
+
+.practice-stage .fretboard__container {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.practice-end {
+  position: absolute;
+  z-index: 2;
+  left: calc(4px + env(safe-area-inset-left, 0px));
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c8c8c8;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .install-prompt {
   position: fixed;
   top: 20px;
