@@ -250,8 +250,10 @@
 - **Risultato osservato:** smoke TL ok-ish (Option C usable); residual gap/chrome + string order addressed in follow-ups. Accept temporary “frets/labels above strings” for readable Show Notes.
 - **Lezione:** chiarire “nut”; severità P0/P1 non blocca la scelta prodotto; stacking realismo vs leggibilità = debito esplicito.
 
-**Prossima task (al ricollegamento TL):**
-- [ ] **Stacking realistico del neck:** legno → barre tasti → corde → **solo** etichette nota sopra. Oggi celle/tasti stanno davanti alle corde (compromesso Show Notes). Non drive-by senza smoke.
+**Prossima task (al ricollegamento TL, annotato 2026-12-14):**
+- [x] **Stacking realistico del neck:** su master con la PR #8.
+- [ ] **Studio palette colori:** designer di interfacce, due direzioni su menu e pratica. Legno, capotasto e segnatasti restano lo strumento. Il fondo `#eef5f0` è un tappo. Decidere il tema scuro prima dei colori. Il Tech Lead sceglie. Nessun CSS prima della scelta.
+- [ ] **Correzioni visive dell’interfaccia:** il Tech Lead porta la lista dei bug. Non inventarla e non aprire il fix prima di quella lista. Poi uno sviluppatore frontend, solo sulle voci date.
 
 **Altri debiti:**
 - [ ] Landscape packing: ScoreDisplay + controls su viewport corti; compact se serve
@@ -259,7 +261,7 @@
 - [ ] BEM naming pass across App / Fretboard / ScoreDisplay
 - [ ] `touch-action: manipulation`; safe-area; `prefers-reduced-motion`
 - [ ] Broader `aria-label`s when labels are visible
-- [ ] Studio palette colori dell'app (annotato 2026-12-01: il menu ha solo un fondo verde chiarissimo; lo studio vero è una sessione a parte)
+- [ ] Studio palette colori, poi le correzioni visive elencate dal Tech Lead (vedi Prossima task, 2026-12-14)
 
 ### Tasks:
 

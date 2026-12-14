@@ -37,15 +37,12 @@ Cartella `env/` verificata 2026-10-28: presenti i file del README (`ai-lab`, `tr
 - Fix smoke: overflow `100%` (non `100vw`); Show Notes sopra le corde; spessori corde E→G diversi; portrait E→G sx→dx (`row-reverse`); chrome top ridotto; feedback solo se c’è messaggio.
 - PR #5 layout + PR #7 playbook mergiati in `master`. Piano commerciale over-scope chiuso/archiviato.
 
-## Prossima task (P0 sessione)
+## Prossima task (P0 sessione) — annotato 2026-12-14
 
-**Stacking realistico del neck** (annotato in `docs/development_checklist.md` + commento PR #8):
+1. **Studio palette colori**, fatto da un designer di interfacce. Due direzioni, disegnate sul menu e sulla pratica. Vincoli già fissati: legno, capotasto e segnatasti restano lo strumento; il fondo `#eef5f0` del menu è un tappo del 2026-12-01; il tema scuro va deciso prima dei colori. Il Tech Lead sceglie una direzione. Nessun CSS prima di quella scelta.
+2. **Correzioni visive dell’interfaccia.** Il Tech Lead porta la lista dei bug. Non inventarla e non aprire il fix prima di quella lista. Poi uno sviluppatore frontend, solo sulle voci date.
 
-1. Legno / inlays / barre tasti → sotto  
-2. Corde → sopra i tasti  
-3. **Solo** etichette / badge nota → sopra le corde  
-
-Oggi celle/tasti stanno davanti alle corde (compromesso Show Notes). Non merge drive-by: implementa → senior FE review → smoke portrait+landscape → push → aggiorna PR #8.
+Già su master: stacking (PR #8), persistenza (PR #9), striscia con pausa (PR #10), menu e zone (PR #11, merge 2026-12-14).
 
 ## Dopo lo stacking (backlog Phase A — non aprire in parallelo)
 
@@ -55,7 +52,7 @@ Oggi celle/tasti stanno davanti alle corde (compromesso Show Notes). Non merge d
 - Audio bass più realistico (Tone.js)
 - Vitest su `notes.ts` + reducer
 - Debiti UI: landscape packing, BEM, `touch-action`, safe-area, a11y labels
-- Studio palette colori dell'app (annotato 2026-12-01: la home è ancora un verde chiarissimo di passaggio; non aprire lo studio dentro la slice del menu)
+- Studio palette colori e, subito dopo, le correzioni visive che il Tech Lead elencherà (dettaglio nella sezione Prossima task, 2026-12-14)
 
 ## File da leggere all’avvio
 
@@ -66,8 +63,8 @@ Oggi celle/tasti stanno davanti alle corde (compromesso Show Notes). Non merge d
 
 ## Come aprire la sessione
 
-1. Conferma branch `cursor/mobile-adaptive-fretboard-2c87` + PR #8 open  
-2. Proponi obiettivo: **stacking realistico** (Option C già ok)  
-3. Aspetta ok TL → design/FE study breve se serve → implementa → **senior FE pre-commit** → smoke → push  
+1. Conferma `master` aggiornato dopo il merge della PR #11  
+2. Proponi obiettivo: **studio palette**, poi la lista di bug visivi del Tech Lead  
+3. Aspetta ok TL. Nessun CSS della palette prima della direzione scelta. Nessun fix visivo prima della lista.
 
 Non espandere scope. Non merge senza ok TL.
