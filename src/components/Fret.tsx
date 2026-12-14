@@ -2,6 +2,7 @@ import { clsx } from "clsx";
 
 import "./Fretboard.css";
 
+import { isFretInRange, type FretRange } from "../data/notes";
 import { type Note, type GameState } from "../types";
 
 export const Fret = ({
@@ -13,6 +14,7 @@ export const Fret = ({
   isCurrentNote,
   isClickedNote,
   areHiddenNotes,
+  zone,
 }: {
   note: Note;
   clickedNote: Note | undefined;
@@ -22,7 +24,9 @@ export const Fret = ({
   isCurrentNote: (note: Note, gameState: GameState) => boolean | null;
   isClickedNote: (note: Note, clickedNote: Note | undefined) => boolean;
   areHiddenNotes: boolean;
+  zone: FretRange;
 }) => {
+  const outside = !isFretInRange(note.fret, zone);
   const isMistake =
     isClickedNote(note, clickedNote) && !isCurrentNote(note, gameState);
   const showName = !areHiddenNotes || Boolean(isMistake);
@@ -31,8 +35,9 @@ export const Fret = ({
     highlighted:
       gameState.currentNote && gameState.currentNote.string === note.string,
     correct: isCurrentNote(note, gameState) && isClickedNote(note, clickedNote),
-    incorrect: isMistake,
+    incorrect: isMistake && !outside,
     "open-string": isOpenString(note.fret),
+    "fret-position--outside": outside,
   });
 
   return (

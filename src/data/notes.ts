@@ -63,8 +63,18 @@ export const generateBassNotes = (): Note[] => {
 // Export the complete notes array
 export const BASS_NOTES = generateBassNotes();
 
-// Helper function to get a random note
-export const getRandomNote = (): Note => {
-  const randomIndex = Math.floor(Math.random() * BASS_NOTES.length);
-  return BASS_NOTES[randomIndex];
+export type FretRange = {
+  min: number;
+  max: number;
+};
+
+export const ALL_FRETS: FretRange = { min: 0, max: 12 };
+
+export const isFretInRange = (fret: number, range: FretRange): boolean =>
+  fret >= range.min && fret <= range.max;
+
+export const getRandomNote = (range: FretRange = ALL_FRETS): Note => {
+  const pool = BASS_NOTES.filter((note) => isFretInRange(note.fret, range));
+  const randomIndex = Math.floor(Math.random() * pool.length);
+  return pool[randomIndex];
 };

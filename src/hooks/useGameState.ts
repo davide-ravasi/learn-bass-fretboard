@@ -1,10 +1,12 @@
-import { useState } from "react";
-import { getRandomNote } from "../data/notes";
+import { useRef, useState } from "react";
+import { ALL_FRETS, getRandomNote, type FretRange } from "../data/notes";
 import { recordAttempt, type Progress } from "../progress/model";
 import { loadProgress, saveProgress } from "../progress/storage";
 import { type Note, type GameState } from "../types";
 
 export const useGameState = () => {
+  const zoneRef = useRef<FretRange>(ALL_FRETS);
+  const [zone, setZone] = useState<FretRange>(ALL_FRETS);
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [gameState, setGameState] = useState<GameState>({
     currentNote: null,
@@ -20,14 +22,29 @@ export const useGameState = () => {
     },
   });
 
-  const startNewGame = () => {
+  const startNewGame = (range: FretRange) => {
+    zoneRef.current = range;
+    setZone(range);
     setGameState((prevState) => ({
       ...prevState,
-      currentNote: getRandomNote(),
+      currentNote: getRandomNote(range),
       score: 0,
       totalAttempts: 0,
       correctAttempts: 0,
       isPlaying: true,
+    }));
+  };
+
+  const endGame = () => {
+    zoneRef.current = ALL_FRETS;
+    setZone(ALL_FRETS);
+    setGameState((prevState) => ({
+      ...prevState,
+      currentNote: null,
+      score: 0,
+      totalAttempts: 0,
+      correctAttempts: 0,
+      isPlaying: false,
     }));
   };
 
@@ -63,16 +80,19 @@ export const useGameState = () => {
   };
 
   const generateNewNote = () => {
+    const range = zoneRef.current;
     setGameState((prevState) => ({
       ...prevState,
-      currentNote: getRandomNote(),
+      currentNote: getRandomNote(range),
     }));
   };
 
   return {
     gameState,
     progress,
+    zone,
     startNewGame,
+    endGame,
     checkAnswer,
     generateNewNote,
   };

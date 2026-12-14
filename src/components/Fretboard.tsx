@@ -2,6 +2,7 @@ import { clsx } from "clsx";
 
 import "./Fretboard.css";
 import { generateBassNotes } from "../data/notes";
+import type { FretRange } from "../data/notes";
 import type { GameState, Note } from "../types";
 import { Fret } from "./Fret";
 
@@ -35,11 +36,13 @@ export const Fretboard = ({
   handleNoteClick,
   gameState,
   areHiddenNotes,
+  zone,
 }: {
   clickedNote: Note | undefined;
   handleNoteClick: (note: Note) => void;
   gameState: GameState;
   areHiddenNotes: boolean;
+  zone: FretRange;
 }) => {
   const notes = generateBassNotes();
   const frets = Array.from({ length: 13 }, (_, i) => i);
@@ -106,6 +109,7 @@ export const Fretboard = ({
                   isCurrentNote={isCurrentNote}
                   isClickedNote={isClickedNote}
                   areHiddenNotes={areHiddenNotes}
+                  zone={zone}
                 />
               );
             })}

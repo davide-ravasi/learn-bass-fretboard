@@ -2,10 +2,18 @@ import "./App.css";
 import { Fretboard } from "./components/Fretboard";
 import { ScoreDisplay } from "./components/ScoreDisplay";
 import { InstallPrompt } from "./components/InstallPrompt";
+import { ALL_FRETS, isFretInRange, type FretRange } from "./data/notes";
 import type { Note } from "./types";
 import { useGameState } from "./hooks/useGameState";
 import { useState, useEffect, useRef } from "react";
 import * as Tone from "tone";
+
+const FIND_NOTE_EXERCISES: { label: string; range: FretRange }[] = [
+  { label: "Tutto il manico", range: ALL_FRETS },
+  { label: "Tasti 0–4", range: { min: 0, max: 4 } },
+  { label: "Tasti 5–9", range: { min: 5, max: 9 } },
+  { label: "Tasti 10–12", range: { min: 10, max: 12 } },
+];
 
 function App() {
   const [clickedNote, setClickedNote] = useState<Note>();
@@ -17,7 +25,7 @@ function App() {
     }).toDestination(),
   );
 
-  const { startNewGame, gameState, progress, checkAnswer, generateNewNote } =
+  const { gameState, progress, zone, startNewGame, endGame, checkAnswer, generateNewNote } =
     useGameState();
   const [result, setResult] = useState<"correct" | "incorrect" | null>(null);
   const answerLock = useRef(false);
@@ -40,7 +48,8 @@ function App() {
       !gameState.isPlaying ||
       result ||
       answerLock.current ||
-      !gameState.currentNote
+      !gameState.currentNote ||
+      !isFretInRange(note.fret, zone)
     ) {
       return;
     }
@@ -63,12 +72,18 @@ function App() {
     setResult(null);
   };
 
-  const handleNewGame = () => {
+  const handleStart = (range: FretRange) => {
     answerLock.current = false;
     setClickedNote(undefined);
     setResult(null);
-    startNewGame();
-    generateNewNote();
+    startNewGame(range);
+  };
+
+  const handleEnd = () => {
+    answerLock.current = false;
+    setClickedNote(undefined);
+    setResult(null);
+    endGame();
   };
 
   const handleToggleNotes = () => {
@@ -78,10 +93,9 @@ function App() {
   return (
     <>
       <InstallPrompt />
-      <div className="app">
+      <div className={gameState.isPlaying ? "app" : "app app--menu"}>
         {!gameState.isPlaying ? (
           <>
-            <h1>Bass Guitar Learning App</h1>
             {isIOS && (
               <div className="ios-install-hint">
                 <p>
@@ -90,10 +104,28 @@ function App() {
                 </p>
               </div>
             )}
-            <p className="best-score">Best: {progress.highScore}</p>
-            <button onClick={handleNewGame} className="start-button">
-              Start Practice
-            </button>
+            <section className="exercise-menu" aria-label="Esercizi">
+              <div className="exercise-menu__record">
+                <p className="exercise-menu__record-label">Record</p>
+                <p className="exercise-menu__record-value">
+                  {progress.highScore}
+                </p>
+              </div>
+              <h1 className="exercise-menu__section">Trova la nota</h1>
+              <ul className="exercise-menu__list">
+                {FIND_NOTE_EXERCISES.map((exercise) => (
+                  <li key={exercise.label}>
+                    <button
+                      type="button"
+                      className="exercise-menu__item"
+                      onClick={() => handleStart(exercise.range)}
+                    >
+                      {exercise.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </>
         ) : (
           <div className="app-content">
@@ -108,12 +140,18 @@ function App() {
                 onContinue={handleContinue}
               />
             </div>
-            <Fretboard
-              handleNoteClick={handleNoteClick}
-              clickedNote={clickedNote}
-              gameState={gameState}
-              areHiddenNotes={areHiddenNotes}
-            />
+            <div className="practice-stage">
+              <button type="button" className="practice-end" onClick={handleEnd}>
+                Fine
+              </button>
+              <Fretboard
+                handleNoteClick={handleNoteClick}
+                clickedNote={clickedNote}
+                gameState={gameState}
+                areHiddenNotes={areHiddenNotes}
+                zone={zone}
+              />
+            </div>
           </div>
         )}
       </div>
